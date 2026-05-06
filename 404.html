@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>404 - Page Not Found - Stackly</title>
+</head>
+<body class="error-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Corporate logo" class="logo-img">
+            </a>
+            <div class="nav-items" id="nav-items">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+                <button class="icon-btn" id="dark-mode-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+            </div>
+            <button class="mobile-menu" id="mobile-menu-btn" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-code-wrapper">
+                <h1 class="error-code" data-text="404">404</h1>
+            </div>
+            
+            <div class="error-message">
+                <h2>Page Not Found</h2>
+                <p>Sorry, the page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
+            </div>
+
+            <div class="error-actions">
+                <a href="index.html" class="btn primary">Back to Home</a>
+                <a href="index.html#services" class="btn outline">Explore Services</a>
+            </div>
+
+            <div class="error-suggestions">
+                <p>Or check these popular pages:</p>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="error-decoration">
+            <div class="decoration-circle circle-1"></div>
+            <div class="decoration-circle circle-2"></div>
+            <div class="decoration-circle circle-3"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.90/build/spline-viewer.js"></script>
+</body>
+</html>
