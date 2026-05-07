@@ -60,6 +60,22 @@ function hideSplineWatermark() {
 window.addEventListener('load', hideSplineWatermark);
 setInterval(hideSplineWatermark, 2000);
 
+// ===== HERO ROTATING WORD =====
+const rotatingWordEl = document.querySelector('.rotating-word');
+const rotatingWords = ['ambitious', 'innovative', 'visionary', 'strategic', 'bold', 'growth-driven'];
+let rotatingWordIndex = 0;
+
+function rotateHeroWord() {
+  if (!rotatingWordEl) return;
+  rotatingWordIndex = (rotatingWordIndex + 1) % rotatingWords.length;
+  rotatingWordEl.classList.remove('word-change');
+  void rotatingWordEl.offsetWidth;
+  rotatingWordEl.textContent = rotatingWords[rotatingWordIndex];
+  rotatingWordEl.classList.add('word-change');
+}
+
+setInterval(rotateHeroWord, 2000);
+
 const navbar = document.querySelector('.navbar');
 if (navbar) {
   window.addEventListener('scroll', () => {
