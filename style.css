@@ -316,12 +316,10 @@ html.light-theme .btn.outline:hover {
         border: 1.5px solid var(--border);
         cursor: pointer;
         z-index: 1100;
-        margin: 0 auto;
         position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        right: unset;
-        top: 10px;
+        right: 1.5rem;
+        left: unset;
+        top: 15px;
         transition: background 0.2s;
     }
 }
@@ -535,13 +533,35 @@ html.light-theme .rotating-word {
 /* Services section background */
 .section.services {
     position: relative;
-    background: linear-gradient(180deg, rgba(7, 12, 33, 0.88), rgba(15, 23, 45, 0.92)),
-                url('corporate.webp') center/cover no-repeat;
-    background-blend-mode: overlay;
+    background: linear-gradient(135deg, rgba(15,23,42,0.96) 0%, rgba(30,41,59,0.95) 50%, rgba(7,12,33,0.98) 100%),
+                radial-gradient(circle at 20% 50%, rgba(56,189,248,0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 50%, rgba(168,85,247,0.06) 0%, transparent 40%);
     padding: 5rem 2rem;
+    border-radius: 32px;
+    margin: 3rem auto;
+    max-width: 1200px;
 }
 
-.section.services .section-header,
+.section.services .section-header {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 3rem;
+}
+
+.section.services .section-header p {
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.section.services .section-header h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
 .section.services .feature-card {
     position: relative;
     z-index: 1;
@@ -551,8 +571,10 @@ html.light-theme .rotating-word {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at top center, rgba(255,255,255,0.08), transparent 35%);
+    background: radial-gradient(circle at top center, rgba(56,189,248,0.05), transparent 40%),
+                radial-gradient(circle at bottom center, rgba(168,85,247,0.05), transparent 40%);
     pointer-events: none;
+    border-radius: 32px;
 }
 
 .services-image-wrapper {
@@ -637,8 +659,11 @@ spline-viewer [class*="logo"] {
 
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 2;
 }
 .cards-section {
     padding: 1rem 2rem 2rem;
@@ -656,18 +681,50 @@ spline-viewer [class*="logo"] {
 
 
 .feature-card {
-    padding: 2rem;
+    padding: 2.5rem;
     background: var(--surface-bg);
-    border-radius: 20px;
-    transition: transform 0.3s ease, background 0.3s ease;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-strong), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature-card h3 {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    margin: 0;
 }
 
 .feature-card p {
     color: var(--text-muted-strong);
+    line-height: 1.6;
+    margin: 0;
 }
 
 .feature-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(56, 189, 248, 0.15);
+    border-color: var(--accent);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
 }
 
 /* Stats */
@@ -1785,12 +1842,26 @@ html.light-theme .blog-card-tag {
 
 /* Newsletter */
 .newsletter input {
-        transition: box-shadow 0.18s, border 0.18s;
-    }
-    .newsletter input:focus, .newsletter input:hover {
-        box-shadow: 0 2px 16px 0 #38bdf855;
-        border: 1.5px solid #38bdf8;
-    }
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.6);
+    color: #f8fafc;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.newsletter input::placeholder {
+    color: rgba(226, 232, 240, 0.5);
+}
+
+.newsletter input:focus, .newsletter input:hover {
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    border: 1.5px solid var(--accent-strong);
+    background: rgba(15, 23, 42, 0.8);
+}
 
 .subscribe-btn {
     width: 100%;
@@ -2366,6 +2437,18 @@ html.light-theme .about-card::before {
 html.light-theme .about-card:hover {
     box-shadow: 0 20px 40px rgba(15,23,42,0.12);
     border-color: rgba(29,78,216,0.18);
+}
+
+html.light-theme .section.services {
+    background: linear-gradient(135deg, rgba(248,250,252,0.98) 0%, rgba(241,245,249,0.96) 50%, rgba(248,250,252,0.97) 100%) !important;
+}
+
+html.light-theme .section.services .section-header p {
+    color: #1d4ed8 !important;
+}
+
+html.light-theme .section.services .section-header h2 {
+    color: #111827 !important;
 }
 
 html.light-theme .feature-card {
