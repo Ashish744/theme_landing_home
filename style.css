@@ -423,7 +423,9 @@ html.light-theme .btn.outline:hover {
     position: relative;
     will-change: transform, opacity;
 }
-
+html.light-theme .rotating-word {
+    color: #1d4ed8 !important;
+}
 .word-change {
     animation: wordChange 0.75s ease-in-out forwards;
 }
