@@ -231,6 +231,72 @@ if (signupForm) {
   });
 }
 
+// Newsletter subscribe validation
+const subscribeBtn = document.getElementById('subscribe-btn');
+const newsletterEmailInput = document.getElementById('newsletter-email');
+const subscribeFeedback = document.getElementById('subscribe-feedback');
+
+if (subscribeBtn && newsletterEmailInput) {
+  subscribeBtn.addEventListener('click', () => {
+    const email = newsletterEmailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!email) {
+      subscribeFeedback.textContent = 'Please enter your email address.';
+      subscribeFeedback.style.color = '#f87171';
+      newsletterEmailInput.focus();
+      return;
+    }
+
+    if (!emailPattern.test(email)) {
+      subscribeFeedback.textContent = 'Please enter a valid email address.';
+      subscribeFeedback.style.color = '#f87171';
+      newsletterEmailInput.focus();
+      return;
+    }
+
+    subscribeFeedback.textContent = 'Thanks! Your email is valid and subscribed.';
+    subscribeFeedback.style.color = '#22c55e';
+    newsletterEmailInput.value = '';
+  });
+}
+
+const contactForm = document.getElementById('contact-form');
+const contactFeedback = document.getElementById('contact-feedback');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const company = document.getElementById('contact-company').value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!name || !email || !company) {
+      if (contactFeedback) {
+        contactFeedback.textContent = 'Name, email, and company are required.';
+        contactFeedback.style.color = '#f87171';
+      }
+      return;
+    }
+
+    if (!emailPattern.test(email)) {
+      if (contactFeedback) {
+        contactFeedback.textContent = 'Please enter a valid email address.';
+        contactFeedback.style.color = '#f87171';
+      }
+      return;
+    }
+
+    if (contactFeedback) {
+      contactFeedback.textContent = 'Thank you! Your request has been submitted.';
+      contactFeedback.style.color = '#22c55e';
+    }
+    contactForm.reset();
+  });
+}
+
 // Forgot password handler
 forgotPasswordLinks.forEach(link => {
   link.addEventListener('click', (e) => {

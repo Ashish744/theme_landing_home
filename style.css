@@ -2539,6 +2539,31 @@ html.light-theme .contact-info-panel * {
     color: #fff !important;
 }
 
+html.light-theme .contact-form,
+html.light-theme .contact-form label,
+html.light-theme .contact-form small,
+html.light-theme .contact-form input,
+html.light-theme .contact-form textarea {
+    color: #fff !important;
+}
+
+html.light-theme .contact-form input,
+html.light-theme .contact-form textarea {
+    background: rgba(15,23,42,0.92) !important;
+    border-color: rgba(255,255,255,0.18) !important;
+}
+
+html.light-theme .contact-form input::placeholder,
+html.light-theme .contact-form textarea::placeholder {
+    color: rgba(255,255,255,0.72) !important;
+}
+
+html.light-theme .contact-submit {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.18) !important;
+}
+
 html.light-theme h1,
 html.light-theme h2,
 html.light-theme h3,
