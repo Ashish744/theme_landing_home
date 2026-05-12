@@ -2464,8 +2464,10 @@ html.light-theme .services {
 }
 
 html.light-theme .about {
-    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.95) 100%) !important;
+    background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(248,250,252,0.88) 100%),
+                url('first.webp') center/cover no-repeat !important;
     background-blend-mode: overlay !important;
+    background-size: cover !important;
 }
 
 html.light-theme .about-header h2 {
