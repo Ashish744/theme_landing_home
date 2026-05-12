@@ -1,3 +1,23 @@
+    /* Custom: About section visibility fix for dark mode */
+    .about-header h2,
+    .about-header .about-description,
+    .about-header .section-eyebrow {
+        color: #4a86ae !important; /* Blue shade for visibility */
+        text-shadow: 0 1px 8px #00000055;
+    }
+
+    .about-copy h2,
+    .about-copy .section-eyebrow,
+    .about-copy .about-description {
+        color: #378dbf !important;
+        text-shadow: 0 1px 8px #00000055;
+    }
+    /* Custom: About Stackly header color fix for dark mode */
+    .about-header h2,
+    .about-header .about-description {
+        color: #4a86ae !important; /* Gold for visibility, change as needed */
+        text-shadow: 0 1px 8px #00000055;
+    }
     @media (max-width: 700px) {
         html.light-theme .contact-section,
         html.light-theme .contact-section * {
