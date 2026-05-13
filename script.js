@@ -264,6 +264,10 @@ if (subscribeBtn && newsletterEmailInput) {
 const contactForm = document.getElementById('contact-form');
 const contactFeedback = document.getElementById('contact-feedback');
 
+function containsNumeric(value) {
+  return /\d/.test(value);
+}
+
 if (contactForm) {
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -271,11 +275,20 @@ if (contactForm) {
     const name = document.getElementById('contact-name').value.trim();
     const email = document.getElementById('contact-email').value.trim();
     const company = document.getElementById('contact-company').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!name || !email || !company) {
+    if (!name || !email || !company || !message) {
       if (contactFeedback) {
-        contactFeedback.textContent = 'Name, email, and company are required.';
+        contactFeedback.textContent = 'Please fill in all contact fields.';
+        contactFeedback.style.color = '#f87171';
+      }
+      return;
+    }
+
+    if (containsNumeric(name) || containsNumeric(company) || containsNumeric(message)) {
+      if (contactFeedback) {
+        contactFeedback.textContent = 'Name, company, and message must not contain numbers.';
         contactFeedback.style.color = '#f87171';
       }
       return;
